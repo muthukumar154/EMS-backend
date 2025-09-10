@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum WorkType {
+  OFFICE
+  HOME_FROM_HOME
+}
+
+enum EmploymentStatus {
+  TEMPORARY
+  PERMANENT
+  INTERN
+}
+
+model Employee {
+  id          String            @id @default(uuid())
+  name        String
+  emp_id      String            @unique
+  department  String
+  designation String?
+  project     String?
+  type        WorkType          @default(OFFICE)
+  status      EmploymentStatus  @default(TEMPORARY)
+  profileImg  String?
+  createdAt   DateTime          @default(now())
+}
