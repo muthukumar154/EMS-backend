@@ -4,7 +4,10 @@ import employeeRoute from "./routes/employeeRoutes.js";
 import { errorHandler, notFound } from "./middleware/errorHandler.js";
 
 const app = express();
-app.use(cors({ origin: "http://localhost:5173" })); // allow React dev server OR use app.use(cors()) for all
+
+app.use(cors({
+    origin: ["http://localhost:5173", "https://muthukumar154.github.io"]
+}));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use("/api/employee", employeeRoute);
